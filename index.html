@@ -1,0 +1,1071 @@
+<!-- Created by YJU_Mech_RAY for the Greater Glory and Honor to GOD!!! -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>MAIA Study Portal — Global U반</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./icons/favicon-64.png" sizes="64x64" type="image/png">
+  <link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --topbar-h: 56px;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 14px 0;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.22);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      font-weight: 900;
+      color: #1e3a8a;
+      font-size: 13px;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .brand-main {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 480px) {
+      .brand-sub { display: none; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      white-space: nowrap;
+    }
+    .status-pill.offline {
+      background: rgba(251, 191, 36, 0.16);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.38);
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    @media (max-width: 560px) {
+      .status-pill .status-label { display: none; }
+      .status-pill { padding: 6px 8px; }
+    }
+
+    .top-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .top-btn:hover { background: #334155; border-color: #475569; }
+    .top-btn.install {
+      background: #16a34a;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+    .top-btn.install:hover { background: #15803d; }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px calc(38px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #312e81 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 30px -14px rgba(15, 23, 42, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: -40px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.22) 0%, rgba(96, 165, 250, 0) 70%);
+      pointer-events: none;
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .schedule-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #dbeafe;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .schedule-pill.exam-soon {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fef3c7;
+    }
+    .portal-ready-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .portal-ready-chip.pending {
+      color: #bfdbfe;
+      background: rgba(59, 130, 246, 0.18);
+      border-color: rgba(147, 197, 253, 0.35);
+    }
+    .maia-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      margin: 2px 0 0;
+      font-size: clamp(22px, 3.8vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.16;
+    }
+    .hero p {
+      margin: 2px 0 0;
+      font-size: 14px;
+      color: #cbd5e1;
+      max-width: 720px;
+      line-height: 1.52;
+    }
+
+    /* Compact Install Notice */
+    .install-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-top: 2px;
+    }
+    .install-notice.installed {
+      display: inline-flex;
+      width: fit-content;
+      align-self: flex-start;
+      background: rgba(22, 163, 74, 0.16);
+      border-color: rgba(74, 222, 128, 0.34);
+      border-radius: 999px;
+      padding: 3px 10px;
+      gap: 4px;
+    }
+    .install-notice-copy { min-width: 0; flex: 1 1 220px; }
+    .install-notice.installed .install-notice-copy { flex: none; }
+    .install-notice-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+    .install-notice.installed .install-notice-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #bbf7d0;
+    }
+    .install-notice-sub {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+    .install-notice.installed .install-notice-sub { display: none; }
+    .install-notice-btn {
+      background: #16a34a;
+      border: 1px solid #22c55e;
+      color: #ffffff;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .install-notice-btn:hover { background: #15803d; }
+    .install-notice.installed .install-notice-btn { display: none; }
+
+    /* Resume Banner */
+    .resume-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid #2563eb;
+      border-radius: 14px;
+      padding: 11px 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .resume-bar.visible { display: flex; }
+    .resume-text {
+      font-size: 13px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .resume-text strong { color: #0f172a; font-weight: 800; }
+    .resume-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+    .resume-btn:hover { background: #1d4ed8; }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 4px 2px 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Cohort Cards Grid */
+    .cohort-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .cohort-grid { grid-template-columns: 1fr; }
+    }
+
+    .cohort-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.12);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .cohort-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.2);
+      border-color: #cbd5e1;
+    }
+
+    .cohort-banner {
+      padding: 18px 20px 16px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cohort-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cohort-eyebrow {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .cache-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+    }
+    .cache-badge.ready {
+      background: rgba(22, 163, 74, 0.32);
+      border-color: rgba(134, 239, 172, 0.6);
+      color: #dcfce7;
+    }
+    .cohort-title {
+      margin: 2px 0 0;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .cohort-kr {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.86);
+      font-weight: 600;
+    }
+    .cohort-stats {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+    }
+
+    .cohort-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .cohort-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .chips-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .engine-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      color: #1e293b;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+    }
+    .engine-chip:hover {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+      transform: translateY(-1px);
+    }
+    .engine-chip.featured {
+      background: #fefce8;
+      border-color: #fde047;
+      color: #854d0e;
+    }
+    .engine-chip.featured:hover {
+      background: #fef9c3;
+      border-color: #facc15;
+    }
+    .chip-tag {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(15, 23, 42, 0.07);
+      color: #334155;
+    }
+
+    .cohort-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .launch-main-btn {
+      flex: 1 1 200px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+    .launch-main-btn:hover { filter: brightness(1.08); }
+    .launch-main-btn:active { transform: scale(0.985); }
+
+    .prewarm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .prewarm-btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+    .prewarm-btn:disabled { opacity: 0.6; cursor: default; }
+    .prewarm-btn.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #15803d;
+    }
+
+    /* Community Links */
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 780px) {
+      .community-grid { grid-template-columns: 1fr; }
+    }
+    .comm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .comm-card:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+    .comm-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+    .comm-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .comm-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* Offline Tip Box */
+    .offline-tip {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 12.5px;
+      color: #475569;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .offline-tip strong { color: #0f172a; }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 8px 0 4px;
+      line-height: 1.5;
+    }
+    .footer strong { color: #334155; }
+
+    .sr-warm-container {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      bottom: -10px;
+      right: -10px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo"><img src="./icons/favicon-64.png" alt="MAIA"></div>
+      <div class="brand-titles">
+        <div class="brand-main">Global U반 · MAIA Study Portal</div>
+        <div class="brand-sub">AI Convergence Mechanical Engineering · Yeungjin University</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="net-pill" class="status-pill" title="Network connection status">
+        <span class="status-dot"></span>
+        <span id="net-label" class="status-label">Online</span>
+      </div>
+      <button id="top-install-btn" class="top-btn install" type="button" style="display:none;">📲 Install</button>
+      <a class="top-btn" href="https://yjglobalmech.site" target="_blank" rel="noopener">🌐 Class Site</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-top-row">
+        <div id="schedule-pill" class="schedule-pill">📅 Global U반 Academic Schedule</div>
+        <div id="portal-sw-chip" class="portal-ready-chip pending">⟳ Saving Portal Offline...</div>
+      </div>
+      <div class="maia-eyebrow">🤖 M.A.I.A · My Augmented Intelligence Assistant</div>
+      <h1 id="hero-greeting">Welcome to my space, Master!</h1>
+      <p id="hero-subtitle">I'm MAIA, your study companion for Yeungjin University's Global U반. Select your cohort below—or tap any subject chip to jump straight in, online or in Airplane Mode.</p>
+
+      <div id="install-notice" class="install-notice">
+        <div class="install-notice-copy">
+          <div id="install-notice-title" class="install-notice-title">📲 Install MAIA Study Portal for Instant Offline Access</div>
+          <div id="install-notice-sub" class="install-notice-sub">Recommended on <strong>Google Chrome</strong> (Android &amp; PC). Open your Year 1 or Year 2 Hub once while online—then study anytime in <strong>Airplane Mode</strong>.</div>
+        </div>
+        <button id="banner-install-btn" class="install-notice-btn" type="button" style="display:none;">📲 Install App</button>
+      </div>
+    </section>
+
+    <div id="resume-bar" class="resume-bar">
+      <div id="resume-text" class="resume-text">Last visited space: <strong>—</strong></div>
+      <div class="resume-actions">
+        <a id="resume-link" class="resume-btn" href="#">Continue Studying →</a>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Choose Your Study Space</h2>
+      <span>Tap a main button for the full Hub, or tap any subject chip to jump right in</span>
+    </div>
+
+    <section id="cohort-grid" class="cohort-grid"></section>
+
+    <div class="offline-tip">
+      <strong>✈️ How Airplane Mode Works Across Your Hubs:</strong>
+      Each Study Hub (<strong>Year 1 Masters</strong> and <strong>Year 2 Study Hub</strong>) saves all of its quizzes, study notes, flashcards, and lab simulators directly onto your phone or laptop the first time you open it (or when you tap <strong>⬇ Pre-Save Offline</strong> above). After that, you can turn off Wi-Fi &amp; mobile data completely and launch everything from here!
+    </div>
+
+    <div class="section-head">
+      <h2>Global U반 Community &amp; Portal</h2>
+      <span>Stories, video/audio explainers, and class resources</span>
+    </div>
+
+    <section id="community-grid" class="community-grid"></section>
+
+    <footer class="footer">
+      Built with 💙 for <strong>Global U반 Masters</strong> · School of AI Convergence Mechanical Engineering, Yeungjin University<br>
+      Powered by <strong>M.A.I.A</strong> &amp; <strong>YJU_Mech_RAY</strong>
+    </footer>
+  </main>
+
+  <div id="warm-frames" class="sr-warm-container" aria-hidden="true"></div>
+
+  <script id="bridge-config" type="application/json">{"appTitle": "MAIA Study Portal — Global U반", "shortName": "MAIA Portal", "greeting": "Welcome to my space, Master!", "subtitle": "I'm MAIA, your study companion for Yeungjin University's Global U반. Select your cohort below—or tap any subject chip to jump straight in, online or in Airplane Mode.", "repo": "yjmechray/MAIA_Bridge", "liveUrl": "https://yjmechray.github.io/MAIA_Bridge/", "cohorts": [{"id": "y1-masters", "badge": "YEAR 1 · FRESHMEN MASTERS", "shortBadge": "Y1", "title": "Year 1 Masters Study Hub", "koreanSub": "1학년 글로벌 U반 · 기초 및 실습 마스터", "accent": "#059669", "accentSoft": "#ecfdf5", "accentBorder": "#a7f3d0", "gradient": "linear-gradient(135deg, #065f46 0%, #059669 60%, #0d9488 100%)", "url": "https://yjmechray.github.io/Y1_Masters/", "cachePrefix": "y1-masters-", "stats": "7 Subjects · 7 Engines + Interactive Wiring Lab", "description": "Complete offline review suite for First-Year Masters—featuring bilingual quizzes, 3D glossary flashcards, MAIA mnemonics, and the 13-circuit Sequence Control Wiring Emulator.", "launchLabel": "Launch Year 1 Masters Hub", "engines": [{"label": "Organisational Thinking", "hash": "org-thinking-main", "tag": "ORG"}, {"label": "Basic Mechanics", "hash": "basic-mechanics-main", "tag": "BM"}, {"label": "AutoCAD Y1", "hash": "autocad-y1-main", "tag": "CAD"}, {"label": "TOPIK 2nd Sem", "hash": "topik-2nd-sem-main", "tag": "한"}, {"label": "Mechatronics (215 Terms)", "hash": "mechatronics-main", "tag": "MECH"}, {"label": "Machine Shop", "hash": "machine-shop-main", "tag": "SHOP"}, {"label": "⚡ Sequence Control Lab (13 Circuits)", "hash": "sequence-control-main", "tag": "LAB", "featured": true}]}, {"id": "y2-study-hub", "badge": "YEAR 2 · SENIOR MASTERS", "shortBadge": "Y2", "title": "Year 2 Study Hub (2nd Sem)", "koreanSub": "2학년 글로벌 U반 · 전공심화 및 기말 대비", "accent": "#2563eb", "accentSoft": "#eff6ff", "accentBorder": "#bfdbfe", "gradient": "linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #4f46e5 100%)", "url": "https://yjmechray.github.io/y2-study-hub/", "cachePrefix": "y2-study-hub-", "stats": "6 Subjects · 8 Engines · 18 Study Datasets", "description": "Full offline review space for Second-Year Masters—combining Midterms & Finals quizzes, Study Notes pattern/vocab dissectors, TOPIK II Writing 51–53, and the CNC G-Code Analyzer.", "launchLabel": "Launch Year 2 Study Hub", "engines": [{"label": "Mechatronics + Glossary", "hash": "mechatronics-main", "tag": "MECH"}, {"label": "Organizational Behavior", "hash": "org-behavior-main", "tag": "ORG"}, {"label": "CNC Programming Quiz", "hash": "cnc-quiz", "tag": "CNC"}, {"label": "💻 CNC G-Code Analyzer", "hash": "cnc-code-analyzer", "tag": "CODE", "featured": true}, {"label": "Precision Measurement", "hash": "precision-main", "tag": "PREC"}, {"label": "TOPIK II Master (Notes + 5 Tabs)", "hash": "topik2-master", "tag": "한", "featured": true}, {"label": "Korean Conversation Vocab", "hash": "korean-conv", "tag": "회화"}, {"label": "Advanced Korean 2 (Notes + Decks)", "hash": "adv-korean-main", "tag": "고급", "featured": true}]}], "communityLinks": [{"title": "Global U반 Learning Portal", "subtitle": "Official class hub, video/audio explainers & resources", "url": "https://yjglobalmech.site", "badge": "🌐 Portal"}, {"title": "Why We Call Each Other \"Masters\"", "subtitle": "The story & brotherhood behind Global U반", "url": "https://yjglobalmech.site/blogs/f/why-we-call-each-other-%E2%80%9Cmasters%E2%80%9D", "badge": "💙 Culture"}, {"title": "The Heart of Global U반", "subtitle": "Overcoming work & language barriers together with AI", "url": "https://yjglobalmech.site/blogs/f/the-heart-of-global-u%EB%B0%98", "badge": "⚙️ Mission"}]}</script>
+  <script>
+    (function() {
+      const APP_MODE = "pwa";
+      const STORAGE_LAST_KEY = "maia_bridge_last_space_v1";
+      const cfgEl = document.getElementById("bridge-config");
+      const CONFIG = JSON.parse(cfgEl.textContent || "{}");
+
+      const netPill = document.getElementById("net-pill");
+      const netLabel = document.getElementById("net-label");
+      const portalSwChip = document.getElementById("portal-sw-chip");
+      const schedulePill = document.getElementById("schedule-pill");
+      const cohortGrid = document.getElementById("cohort-grid");
+      const communityGrid = document.getElementById("community-grid");
+      const resumeBar = document.getElementById("resume-bar");
+      const resumeText = document.getElementById("resume-text");
+      const resumeLink = document.getElementById("resume-link");
+      const warmFrames = document.getElementById("warm-frames");
+
+      const installNotice = document.getElementById("install-notice");
+      const installNoticeTitle = document.getElementById("install-notice-title");
+      const topInstallBtn = document.getElementById("top-install-btn");
+      const bannerInstallBtn = document.getElementById("banner-install-btn");
+
+      // 1. Academic Schedule Pill (2026 2nd Semester 16-Week Calendar)
+      function updateScheduleBanner() {
+        const now = new Date();
+        const semStart = new Date("2026-08-31T00:00:00+09:00");
+        const finalsDate = new Date("2026-12-06T09:00:00+09:00");
+        const semEnd = new Date("2026-12-20T23:59:59+09:00");
+
+        if (now >= semStart && now <= semEnd) {
+          const diffDays = Math.floor((now - semStart) / 86400000);
+          const weekNum = Math.min(16, Math.max(1, Math.floor(diffDays / 7) + 1));
+          const daysToFinals = Math.ceil((finalsDate - now) / 86400000);
+          if (daysToFinals > 0 && daysToFinals <= 14) {
+            schedulePill.className = "schedule-pill exam-soon";
+            schedulePill.textContent = "🔥 Week " + weekNum + " · Finals in " + daysToFinals + (daysToFinals === 1 ? " day (Dec 6)" : " days (Dec 6)");
+          } else if (daysToFinals === 0) {
+            schedulePill.className = "schedule-pill exam-soon";
+            schedulePill.textContent = "🎯 Final Exam Day (Dec 6) — Fighting, Masters!";
+          } else {
+            schedulePill.textContent = "📅 2026 2nd Semester · Week " + weekNum;
+          }
+        } else {
+          schedulePill.textContent = "📅 Global U반 · Year 1 & Year 2 Offline Portal";
+        }
+      }
+
+      // 2. Network Status
+      function updateNetworkUI() {
+        const online = navigator.onLine !== false;
+        if (online) {
+          netPill.classList.remove("offline");
+          netLabel.textContent = "Online";
+        } else {
+          netPill.classList.add("offline");
+          netLabel.textContent = "Airplane / Offline";
+        }
+      }
+      window.addEventListener("online", () => { updateNetworkUI(); refreshCohortCacheBadges(); });
+      window.addEventListener("offline", () => { updateNetworkUI(); refreshCohortCacheBadges(); });
+
+      // 3. Remember & Resume Last Opened Space
+      function recordLaunch(title, url) {
+        try {
+          localStorage.setItem(STORAGE_LAST_KEY, JSON.stringify({
+            title: title,
+            url: url,
+            ts: Date.now()
+          }));
+        } catch (_) {}
+      }
+
+      function renderResumeBar() {
+        try {
+          const raw = localStorage.getItem(STORAGE_LAST_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (!saved || !saved.url || !saved.title) return;
+          resumeText.innerHTML = "";
+          const prefix = document.createTextNode("Last opened on this device: ");
+          const strong = document.createElement("strong");
+          strong.textContent = saved.title;
+          resumeText.appendChild(prefix);
+          resumeText.appendChild(strong);
+          resumeLink.href = saved.url;
+          resumeBar.classList.add("visible");
+        } catch (_) {}
+      }
+
+      // 4. Same-Origin CacheStorage Detection for Y1 & Y2 Hubs
+      function isSameOriginHub(targetUrl) {
+        try {
+          const u = new URL(targetUrl, location.href);
+          return u.origin === location.origin && (location.protocol === "https:" || location.protocol === "http:");
+        } catch (_) {
+          return false;
+        }
+      }
+
+      async function getCachedPrefixes() {
+        if (!("caches" in window)) return [];
+        try {
+          return await caches.keys();
+        } catch (_) {
+          return [];
+        }
+      }
+
+      async function refreshCohortCacheBadges() {
+        const keys = await getCachedPrefixes();
+        (CONFIG.cohorts || []).forEach((cohort) => {
+          const badgeEl = document.getElementById("cache-badge-" + cohort.id);
+          const warmBtn = document.getElementById("prewarm-btn-" + cohort.id);
+          const hasCache = keys.some((k) => k.indexOf(cohort.cachePrefix) === 0);
+          const sameOrigin = isSameOriginHub(cohort.url);
+
+          if (badgeEl) {
+            if (hasCache) {
+              badgeEl.className = "cache-badge ready";
+              badgeEl.textContent = "✓ Airplane Mode Ready";
+            } else if (sameOrigin) {
+              badgeEl.className = "cache-badge";
+              badgeEl.textContent = "☁️ Open Once Online to Save";
+            } else {
+              badgeEl.className = "cache-badge";
+              badgeEl.textContent = "⚡ Offline-Capable PWA";
+            }
+          }
+
+          if (warmBtn) {
+            if (!sameOrigin) {
+              warmBtn.style.display = "none";
+            } else if (hasCache) {
+              warmBtn.style.display = "inline-flex";
+              warmBtn.className = "prewarm-btn done";
+              warmBtn.disabled = false;
+              warmBtn.textContent = "✓ Saved Offline";
+            } else {
+              warmBtn.style.display = navigator.onLine === false ? "none" : "inline-flex";
+              warmBtn.className = "prewarm-btn";
+              warmBtn.disabled = false;
+              warmBtn.textContent = "⬇ Pre-Save Offline";
+            }
+          }
+        });
+      }
+
+      function prewarmHub(cohort, btnEl) {
+        if (!isSameOriginHub(cohort.url) || navigator.onLine === false) return;
+        btnEl.disabled = true;
+        btnEl.textContent = "⟳ Caching Hub...";
+
+        const frame = document.createElement("iframe");
+        frame.src = cohort.url;
+        warmFrames.appendChild(frame);
+
+        let checks = 0;
+        const timer = setInterval(async () => {
+          checks += 1;
+          const keys = await getCachedPrefixes();
+          const ready = keys.some((k) => k.indexOf(cohort.cachePrefix) === 0);
+          if (ready || checks >= 24) {
+            clearInterval(timer);
+            setTimeout(() => {
+              try { warmFrames.removeChild(frame); } catch (_) {}
+            }, 1500);
+            refreshCohortCacheBadges();
+          }
+        }, 750);
+      }
+
+      // 5. Render Cohort Cards & Community Cards
+      function renderCohorts() {
+        cohortGrid.innerHTML = "";
+        (CONFIG.cohorts || []).forEach((cohort) => {
+          const card = document.createElement("article");
+          card.className = "cohort-card";
+
+          const chipsHtml = (cohort.engines || []).map((eng) => {
+            const targetUrl = cohort.url + "#" + eng.hash;
+            const cls = eng.featured ? "engine-chip featured" : "engine-chip";
+            return (
+              '<a class="' + cls + '" href="' + targetUrl + '" data-space-title="' +
+              cohort.shortBadge + " · " + eng.label.replace(/"/g, "&quot;") + '">' +
+              '<span class="chip-tag">' + eng.tag + '</span>' +
+              '<span>' + eng.label + '</span>' +
+              '</a>'
+            );
+          }).join("");
+
+          card.innerHTML =
+            '<div class="cohort-banner" style="background:' + cohort.gradient + ';">' +
+              '<div class="cohort-banner-top">' +
+                '<span class="cohort-eyebrow">' + cohort.badge + '</span>' +
+                '<span id="cache-badge-' + cohort.id + '" class="cache-badge">Checking cache...</span>' +
+              '</div>' +
+              '<h3 class="cohort-title">' + cohort.title + '</h3>' +
+              '<div class="cohort-kr">' + cohort.koreanSub + '</div>' +
+              '<div class="cohort-stats">' + cohort.stats + '</div>' +
+            '</div>' +
+            '<div class="cohort-body">' +
+              '<p class="cohort-desc">' + cohort.description + '</p>' +
+              '<div>' +
+                '<div class="chips-label">Jump Directly to a Subject or Lab:</div>' +
+                '<div class="chips-wrap">' + chipsHtml + '</div>' +
+              '</div>' +
+              '<div class="cohort-actions">' +
+                '<a class="launch-main-btn" style="background:' + cohort.accent + ';" href="' + cohort.url + '" data-space-title="' + cohort.title.replace(/"/g, "&quot;") + '">' +
+                  '🚀 ' + cohort.launchLabel + ' →' +
+                '</a>' +
+                '<button id="prewarm-btn-' + cohort.id + '" class="prewarm-btn" type="button">⬇ Pre-Save Offline</button>' +
+              '</div>' +
+            '</div>';
+
+          card.querySelectorAll("a[data-space-title]").forEach((a) => {
+            a.addEventListener("click", () => {
+              recordLaunch(a.getAttribute("data-space-title"), a.getAttribute("href"));
+            });
+          });
+
+          const warmBtn = card.querySelector("#prewarm-btn-" + cohort.id);
+          if (warmBtn) {
+            warmBtn.addEventListener("click", () => prewarmHub(cohort, warmBtn));
+          }
+
+          cohortGrid.appendChild(card);
+        });
+      }
+
+      function renderCommunity() {
+        communityGrid.innerHTML = "";
+        (CONFIG.communityLinks || []).forEach((item) => {
+          const a = document.createElement("a");
+          a.className = "comm-card";
+          a.href = item.url;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.innerHTML =
+            '<span class="comm-badge">' + item.badge + '</span>' +
+            '<span class="comm-title">' + item.title + '</span>' +
+            '<span class="comm-sub">' + item.subtitle + '</span>';
+          communityGrid.appendChild(a);
+        });
+      }
+
+      // 6. Install Prompt & Standalone Detection
+      let deferredPrompt = null;
+      function isStandalone() {
+        return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+      }
+
+      function updateInstallUI() {
+        if (isStandalone()) {
+          installNotice.classList.add("installed");
+          installNoticeTitle.textContent = "✓ Portal Installed — Airplane Mode Ready";
+          topInstallBtn.style.display = "none";
+          bannerInstallBtn.style.display = "none";
+        } else if (deferredPrompt) {
+          installNotice.classList.remove("installed");
+          topInstallBtn.style.display = "inline-flex";
+          bannerInstallBtn.style.display = "inline-flex";
+        }
+      }
+
+      async function triggerInstall() {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try { await deferredPrompt.userChoice; } catch (_) {}
+        deferredPrompt = null;
+        updateInstallUI();
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        updateInstallUI();
+      });
+      window.addEventListener("appinstalled", () => {
+        deferredPrompt = null;
+        updateInstallUI();
+      });
+      topInstallBtn.addEventListener("click", triggerInstall);
+      bannerInstallBtn.addEventListener("click", triggerInstall);
+
+      // 7. Register Scoped Bridge Service Worker
+      function registerBridgeSW() {
+        if (APP_MODE !== "pwa" || !("serviceWorker" in navigator)) {
+          portalSwChip.className = "portal-ready-chip";
+          portalSwChip.textContent = "✓ Portable Offline Mode";
+          return;
+        }
+        navigator.serviceWorker.register("./sw.js").then((reg) => {
+          const markReady = () => {
+            portalSwChip.className = "portal-ready-chip";
+            portalSwChip.textContent = "✓ Portal Offline Ready";
+          };
+          if (reg.active) markReady();
+          reg.addEventListener("updatefound", () => {
+            const nw = reg.installing;
+            if (nw) {
+              nw.addEventListener("statechange", () => {
+                if (nw.state === "activated") markReady();
+              });
+            }
+          });
+          navigator.serviceWorker.ready.then(markReady);
+        }).catch(() => {
+          portalSwChip.textContent = "⚡ Live Web Mode";
+        });
+      }
+
+      updateScheduleBanner();
+      updateNetworkUI();
+      renderResumeBar();
+      renderCohorts();
+      renderCommunity();
+      updateInstallUI();
+      registerBridgeSW();
+      refreshCohortCacheBadges();
+    })();
+  </script>
+</body>
+</html>

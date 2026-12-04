@@ -1,0 +1,58 @@
+{
+  "id": "./",
+  "name": "MAIA Study Portal — Global U반",
+  "short_name": "MAIA Portal",
+  "description": "Unified offline launcher for Global U반 Year 1 Masters and Year 2 Study Hub.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Year 1 Masters Hub",
+      "short_name": "Year 1 Hub",
+      "url": "https://yjmechray.github.io/Y1_Masters/",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Year 2 Study Hub",
+      "short_name": "Year 2 Hub",
+      "url": "https://yjmechray.github.io/y2-study-hub/",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
