@@ -1,5 +1,5 @@
 // Offline-First Scoped Service Worker for MAIA_Bridge Portal
-const CACHE_NAME = "maia-bridge-20261204143342";
+const CACHE_NAME = "maia-bridge-20261225130449";
 const CACHE_PREFIX = "maia-bridge-";
 const PRECACHE_URLS = [
   "./",
