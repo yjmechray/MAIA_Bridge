@@ -1,5 +1,5 @@
 // Offline-First Scoped Service Worker for MAIA_Bridge Portal
-const CACHE_NAME = "maia-bridge-20261226103133";
+const CACHE_NAME = "maia-bridge-20261226103805";
 const CACHE_PREFIX = "maia-bridge-";
 const PRECACHE_URLS = [
   "./",
@@ -45,6 +45,28 @@ self.addEventListener("fetch", (event) => {
   // Only handle requests inside our own /MAIA_Bridge/ scope so sibling hubs manage themselves cleanly
   const scopePath = new URL(self.registration.scope).pathname;
   if (url.origin !== self.location.origin || !url.pathname.startsWith(scopePath)) {
+    return;
+  }
+
+  const isHtmlDoc = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
+  if (isHtmlDoc) {
+    event.respondWith(
+      fetch(new Request(req, { cache: "no-cache" }))
+        .then((resp) => {
+          if (resp && resp.ok) {
+            const copy = resp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(url.origin + url.pathname, copy));
+          }
+          return resp;
+        })
+        .catch(() =>
+          caches.match(req, { ignoreSearch: true }).then((cached) => {
+            if (cached) return cached;
+            if (req.mode === "navigate") return caches.match("./index.html");
+            return new Response("Offline", { status: 503, statusText: "Offline" });
+          })
+        )
+    );
     return;
   }
 
