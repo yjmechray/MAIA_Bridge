@@ -1,5 +1,5 @@
 // Offline-First Scoped Service Worker for MAIA_Bridge Portal
-const CACHE_NAME = "maia-bridge-20261225130449";
+const CACHE_NAME = "maia-bridge-20261226103133";
 const CACHE_PREFIX = "maia-bridge-";
 const PRECACHE_URLS = [
   "./",
@@ -9,7 +9,14 @@ const PRECACHE_URLS = [
   "./icons/favicon-64.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable-512.png"
+  "./icons/icon-maskable-512.png",
+  "./kiip/",
+  "./kiip/favicon.png",
+  "./kiip/favicon.svg",
+  "./kiip/index.html",
+  "./kiip/robots.txt",
+  "./kiip/assets/index-CkpLJEcL.js",
+  "./kiip/assets/index-D503WJug.css"
 ];
 
 self.addEventListener("install", (event) => {
